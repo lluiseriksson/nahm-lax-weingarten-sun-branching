@@ -108,10 +108,10 @@ Let $V_\omega$ be the irreducible $\mathrm{SU}(N)$-representation with highest w
 m_r(k) = k_r + (n_{r+1} - k_{r+1}), \qquad r = 1,\dots,N-2.
 \end{equation}
 For $N=3$, our Lean~4 theorem \texttt{su3\_to\_su2\_branching\_dimension\_law} algebraically proves exact Weyl dimension conservation for all $(n_1,n_2)\in\mathbb{N}^2$:
-\begin{align*}
-2\sum_{k_1=0}^{n_1}\sum_{k_2=0}^{n_2}\bigl(k_1 + n_2 - k_2 + 1\bigr)
+\begin{multline*}
+2\sum_{k_1=0}^{n_1}\sum_{k_2=0}^{n_2}(k_1 + n_2 - k_2 + 1) \\
 = (n_1+1)(n_2+1)(n_1+n_2+2).
-\end{align*}
+\end{multline*}
 \end{theorem}
 
 \begin{figure*}[t]
@@ -125,19 +125,20 @@ Certificate~\texttt{C08} and Certificate~\texttt{C10} verify~\eqref{eq:branch} a
 
 \begin{table}[t]
 \centering
-\caption{Exact Weingarten and $\mathrm{SU}(N)\downarrow\mathrm{SU}(N-1)$ summary across Certificates~\texttt{C05--C10}.}
+\caption{Exact Weingarten and $\mathrm{SU}(N)\downarrow\mathrm{SU}(N-1)$ summary (\texttt{C05--C10}).}
 \label{tab:bridge}
 \scriptsize
-\begin{tabular}{@{}lcccc@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-Observable / Irrep & $\mathrm{O}(N)$ / Dim & $\mathrm{SO}(N)$ / Branch Pieces & Exact Gap / Sum \\
+Observable / Irrep & $\mathrm{O}(N)$ / Dim & $\mathrm{SO}(N)$ / Pcs & Gap / Sum \\
 \midrule
 $N=2$: $u_{00}u_{11}$ & $0$ & $1/2$ & $+1/2$ \\
 $N=3$: $u_{00}u_{11}u_{22}$ & $0$ & $1/6$ & $+1/6$ \\
 $N=4$: $u_{00}u_{11}u_{22}u_{33}$ & $0$ & $1/24$ & $+1/24$ \\
-$\mathrm{SU}(3)\,[1,1]$ (adj) & $8$ & $4$ pcs & $1+2+2+3=8$ \\
-$\mathrm{SU}(4)\,[1,0,1]$ (adj) & $15$ & $4$ pcs & $8+3+3+1=15$ \\
-$\mathrm{SU}(5)\,[1,0,0,1]$ (adj) & $24$ & $4$ pcs & $15+4+4+1=24$ \\
+$\mathrm{SU}(3)\,[1,1]$ & $8$ & $4$ & $1+2+2+3=8$ \\
+$\mathrm{SU}(4)\,[1,0,1]$ & $15$ & $4$ & $8+3+3+1=15$ \\
+$\mathrm{SU}(5)\,[1,0,0,1]$ & $24$ & $4$ & $15+4+4+1=24$ \\
 \bottomrule
 \end{tabular}
 \end{table}
