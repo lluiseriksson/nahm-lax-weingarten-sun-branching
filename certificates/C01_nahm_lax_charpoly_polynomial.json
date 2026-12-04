@@ -1,0 +1,15 @@
+{
+  "certificate_id": "C01",
+  "charpoly_coefficients_constant": true,
+  "charpoly_matches_t0": true,
+  "invariant_charpoly_Q": [
+    "53",
+    "-8",
+    "-6",
+    "1"
+  ],
+  "lax_equation_exact_polynomial": true,
+  "title": "Exact Polynomial Nahm / Lax Flow dX/dy = [A(y), X(y)] CharPoly Conservation over Q[y]",
+  "traces_k1_to_k4_constant": true,
+  "verified": true
+}

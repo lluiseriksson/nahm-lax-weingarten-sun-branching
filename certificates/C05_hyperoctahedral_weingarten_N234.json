@@ -1,0 +1,33 @@
+{
+  "N2_u00_sq": {
+    "E_O": "1/2",
+    "E_O_minus": "1/2",
+    "E_SO": "1/2",
+    "E_det_weighted": "0",
+    "coset_identity_holds": true
+  },
+  "N2_u00_u11": {
+    "E_O": "0",
+    "E_O_minus": "-1/2",
+    "E_SO": "1/2",
+    "E_det_weighted": "1/2",
+    "coset_identity_holds": true
+  },
+  "N3_u00_u11_u22": {
+    "E_O": "0",
+    "E_O_minus": "-1/6",
+    "E_SO": "1/6",
+    "E_det_weighted": "1/6",
+    "coset_identity_holds": true
+  },
+  "N4_u00_u11_u22_u33": {
+    "E_O": "0",
+    "E_O_minus": "-1/24",
+    "E_SO": "1/24",
+    "E_det_weighted": "1/24",
+    "coset_identity_holds": true
+  },
+  "certificate_id": "C05",
+  "title": "Exact O(N) vs SO(N) Signed-Permutation Weingarten Moments (N=2, 3, 4)",
+  "verified": true
+}

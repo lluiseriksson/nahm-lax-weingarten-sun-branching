@@ -1,0 +1,11 @@
+{
+  "certificate_id": "C16",
+  "div_operators": 0,
+  "float_calls": 0,
+  "float_literals": 0,
+  "forbidden_imports": [],
+  "limit_denominator_calls": 0,
+  "pow_operators": 0,
+  "title": "AST Zero-Float Exact-Q Self-Audit of verify_nahm_lax_weingarten.py",
+  "verified": true
+}

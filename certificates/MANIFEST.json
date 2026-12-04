@@ -1,0 +1,104 @@
+{
+  "all_verified": true,
+  "certificates": [
+    {
+      "certificate_id": "C01",
+      "file": "C01_nahm_lax_charpoly_polynomial.json",
+      "sha256": "26d17e70b6308bf2e1913bebbd83dfdbb2e9f9510319a4af44762d6444cd2b99",
+      "verified": true
+    },
+    {
+      "certificate_id": "C02",
+      "file": "C02_su2_nahm_pole_residues.json",
+      "sha256": "0028ce790a045afd7478af444f4d7905d1ab297d4cb94d6c3d94b6a7286bc3c2",
+      "verified": true
+    },
+    {
+      "certificate_id": "C03",
+      "file": "C03_chevalley_casimir_quantization.json",
+      "sha256": "d93b648f3594fb97f97477fd0ff7fcdf7e15fd3bdc0e4474af235fa5ee6275a7",
+      "verified": true
+    },
+    {
+      "certificate_id": "C04",
+      "file": "C04_faddeev_leverrier_newton_identities.json",
+      "sha256": "28e631ac4c66aecd1c7874f98be2d3e8f029720a88850c7b9ecda59dbb85d0c3",
+      "verified": true
+    },
+    {
+      "certificate_id": "C05",
+      "file": "C05_hyperoctahedral_weingarten_N234.json",
+      "sha256": "0fca83a1ec59b6eaa75969c0c752191f218273874f288ed6071f060deccd2bb0",
+      "verified": true
+    },
+    {
+      "certificate_id": "C06",
+      "file": "C06_continuous_so2_o2_weingarten.json",
+      "sha256": "2c62c0f854b9082afc7798eeaf5c7dcab9e3c18399466891f8d666f5131b1d4f",
+      "verified": true
+    },
+    {
+      "certificate_id": "C07",
+      "file": "C07_collins_sniady_orthogonal_table.json",
+      "sha256": "668035b5e4110319079a50634e4e3df6e80e05b0323d4e3ed5a6d7de0c076697",
+      "verified": true
+    },
+    {
+      "certificate_id": "C08",
+      "file": "C08_gelfand_tsetlin_suN_branching.json",
+      "sha256": "ec1bb78e2c53e02ea0b1c9fe4694d7bb515e7965a665b40f9ae428f407d4071b",
+      "verified": true
+    },
+    {
+      "certificate_id": "C09",
+      "file": "C09_yang_mills_casimir_ratios.json",
+      "sha256": "bf3fc72da49adac4f5a37d8763c423868a18c7fdaa35c1b45d796282609ef36a",
+      "verified": true
+    },
+    {
+      "certificate_id": "C10",
+      "file": "C10_two_step_su4_su3_su2_chain.json",
+      "sha256": "704e9532259679c6f56fc518e88055c4608eb025cc9d726fd11bca855f6f418d",
+      "verified": true
+    },
+    {
+      "certificate_id": "C11",
+      "file": "C11_toda_lax_cayley_flow.json",
+      "sha256": "5d758d535d0b16976224384158d8d4de51465567b87b7c445a630a8479e54bba",
+      "verified": true
+    },
+    {
+      "certificate_id": "C12",
+      "file": "C12_su2_clebsch_gordan_64pairs.json",
+      "sha256": "f8aed2d7404b14dee9a2e319d2025caa81afa8d60a73bec94a434b617c547fc5",
+      "verified": true
+    },
+    {
+      "certificate_id": "C13",
+      "file": "C13_nahm_pole_boundary_invariance.json",
+      "sha256": "57d3572e4a6c1f579d0642e9ecd05e1d09f7577fd44003572760536000a847da",
+      "verified": true
+    },
+    {
+      "certificate_id": "C14",
+      "file": "C14_B3_degree3_det_threshold.json",
+      "sha256": "44a59f9b94f00b7b04066f56e3f7c7c532cc0c1b1d09816915541d4af7b17729",
+      "verified": true
+    },
+    {
+      "certificate_id": "C15",
+      "file": "C15_yang_mills_three_pillar_bridge.json",
+      "sha256": "a2bcc5f29474289c3462594ecd64e658cd783ae91dd1a6151550c419f7a2a5be",
+      "verified": true
+    },
+    {
+      "certificate_id": "C16",
+      "file": "C16_ast_zero_float_audit.json",
+      "sha256": "9384d5a35974eb65113a4101811c381ded7f00c7721f053be7d8adb8ccdf4c15",
+      "verified": true
+    }
+  ],
+  "project": "nahm-lax-weingarten-sun-branching",
+  "schema": "airr-exact-q-manifest-v1",
+  "total_certificates": 16
+}

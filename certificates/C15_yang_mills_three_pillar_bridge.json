@@ -1,0 +1,77 @@
+{
+  "certificate_id": "C15",
+  "su3_triality_branching": [
+    {
+      "dim": 3,
+      "su2_branch_dims": [
+        1,
+        2
+      ],
+      "su3_weights": [
+        1,
+        0
+      ],
+      "sum_exact": true,
+      "triality_mod_3": 1
+    },
+    {
+      "dim": 3,
+      "su2_branch_dims": [
+        1,
+        2
+      ],
+      "su3_weights": [
+        0,
+        1
+      ],
+      "sum_exact": true,
+      "triality_mod_3": 2
+    },
+    {
+      "dim": 8,
+      "su2_branch_dims": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "su3_weights": [
+        1,
+        1
+      ],
+      "sum_exact": true,
+      "triality_mod_3": 0
+    },
+    {
+      "dim": 6,
+      "su2_branch_dims": [
+        1,
+        2,
+        3
+      ],
+      "su3_weights": [
+        2,
+        0
+      ],
+      "sum_exact": true,
+      "triality_mod_3": 2
+    },
+    {
+      "dim": 10,
+      "su2_branch_dims": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "su3_weights": [
+        3,
+        0
+      ],
+      "sum_exact": true,
+      "triality_mod_3": 0
+    }
+  ],
+  "title": "Unified Yang-Mills 3-Pillar Bridge: Triality, Casimirs, and Plaquette Moments",
+  "verified": true
+}

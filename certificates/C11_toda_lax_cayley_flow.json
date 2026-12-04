@@ -1,0 +1,12 @@
+{
+  "cayley_U_orthogonal": true,
+  "certificate_id": "C11",
+  "charpoly_preserved_under_cayley_flow": true,
+  "instantaneous_trace_derivs_zero": [
+    true,
+    true,
+    true
+  ],
+  "title": "Toda Lax Isospectral Flow & Exact Rational Cayley SO_Q(3) Flow Preservation",
+  "verified": true
+}

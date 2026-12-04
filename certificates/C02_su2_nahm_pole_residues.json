@@ -1,0 +1,12 @@
+{
+  "brackets_exact": true,
+  "certificate_id": "C02",
+  "charpoly_generic_so3_element": [
+    "0",
+    "6",
+    "0",
+    "1"
+  ],
+  "title": "SU(2) Nahm Pole-Residue Brackets & Exact Holomorphic Invariant Polynomial",
+  "verified": true
+}

@@ -1,0 +1,163 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.72in,top=0.72in,bottom=0.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\columnsep}{0.24in}
+\setlength{\parskip}{2pt}
+
+\title{\textbf{Nahm Isospectrality, $\mathrm{SO}(N)$ Weingarten Moments,\\
+and $\mathrm{SU}(N)$ Branching Laws:\\
+Unified Exact Algebraic Foundations for Gauge Theories}}
+
+\author{Lluis Eriksson\thanks{Correspondence: \texttt{editor@airr.science}. Prepared with AI-assisted formalization and exact symbolic verification via Google Antigravity. Code and Lean 4 proofs are licensed under MIT; manuscript and figures under CC-BY-4.0.}\\
+\small AIRR Research --- \texttt{https://airr.science}}
+
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a unified, constructively machine-verified algebraic synthesis of three foundational problems in gauge theory, representation theory, and random-matrix integration (\texttt{mo-339195}, \texttt{mo-364052}, and \texttt{mo-162629}). First, in any associative algebra equipped with a linear derivation $\delta$ and cyclic trace $\tau$ (\texttt{LaxAlg R}), we prove that the holomorphic Nahm equation $\delta\mathcal{X} = [\mathcal{A},\mathcal{X}]$ implies $\delta(\mathcal{X}^k) = [\mathcal{X}^k,\mathcal{A}]$ and $\tau(\delta(\mathcal{X}^k)) = 0$ for all $k\ge 1$, whence all Faddeev--LeVerrier characteristic-polynomial coefficients are conserved invariants, even in the presence of boundary poles $y=0$ where $\mathfrak{su}(2)$ residues satisfy $C_2 = -\frac{n^2-1}{4}I_n$. Second, we formalize the exact determinant-coset decomposition bridging orthogonal $\mathrm{O}(N)$ and special-orthogonal $\mathrm{SO}(N)$ Weingarten matrix integrals, proving $\mathbb{E}_{\mathrm{SO}(N)}[f] = \mathbb{E}_{\mathrm{O}(N)}[f] + \mathbb{E}_{\mathrm{O}(N)}[\det(U)\,f]$ and exhibiting exact signed-permutation hyperoctahedral ($B_N$ vs.\ $B_N^+$) and rational $6$-design witnesses where determinant-sensitive observables jump from $0$ on $\mathrm{O}(N)$ to $1/N!$ on $\mathrm{SO}(N)$. Third, we establish constructive Gelfand--Tsetlin branching rules $\mathrm{SU}(N)\downarrow \mathrm{SU}(N-1)$ decomposing any highest-weight irrep $\sum_{j=1}^{N-1} n_j\omega_j$ into $\prod_{j=1}^{N-1}(n_j+1)$ irreducible pieces, with an algebraic Lean~4 proof of exact Weyl dimension conservation across all $(n_1,n_2)\in\mathbb{N}^2$ for $\mathrm{SU}(3)\downarrow \mathrm{SU}(2)$ and certified exact-$\mathbb{Q}$ verification up to $\mathrm{SU}(5)\downarrow\mathrm{SU}(4)$ and $\mathrm{SU}(4)\downarrow\mathrm{SU}(3)\downarrow\mathrm{SU}(2)$. All 20 Lean~4.36.0 theorems compile under \texttt{-DwarningAsError=true} with \texttt{0 sorry} and \texttt{0 Classical.choice}, backed by 16 AST-audited zero-float exact-$\mathbb{Q}$ certificates (\texttt{C01--C16}) and 58 adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction}
+Non-perturbative Yang--Mills dynamics and $\mathcal{N}=4$ supersymmetric boundary conditions rely on three intertwined algebraic invariants: (1) isospectral conservation of Lax/Nahm equations governing BPS monopole moduli spaces~\cite{gaiotto2009,mo339195}, (2) exact group-averaged Haar/Weingarten plaquette and determinant integrals distinguishing $\mathrm{SO}(N)$ from $\mathrm{O}(N)$~\cite{collins2006,mo364052}, and (3) Gelfand--Tsetlin branching rules reducing $\mathrm{SU}(N)$ gauge multiplets under dimensional reduction to $\mathrm{SU}(N-1)$~\cite{mo162629}. Together, these form the exact algebraic backbone for renormalization-group spectral stability (\texttt{ym-d4-isospectral-vext-rg}) and exact 2D Yang--Mills lattice partition functions (\texttt{lean-2d-yang-mills}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_nahm_lax_isospectral.png}
+\caption{\textbf{Nahm pole-residue quantization and holomorphic Lax invariance.} (A) Exact quadratic Casimir magnitude $|C_2|=(n^2-1)/4$ across spin-$j$ Chevalley--Serre $\mathfrak{su}(2)$ representations $n=2\dots 7$ (Certificate~\texttt{C03}). (B) Polynomial Lax flow $\mathcal{X}(y)=(I+yN)\mathcal{X}_0(I+yN)^{-1}$ over $\mathbb{Q}[y]$ (Certificate~\texttt{C01}): individual entries grow up to degree $3$ in $y$, while $\mathrm{Tr}(\mathcal{X}^k)$ and all characteristic polynomial coefficients remain identically constant.}
+\label{fig:nahm}
+\end{figure*}
+
+\section{Holomorphic Nahm Equations and Lax Trace Conservation}
+
+Let $(R,+,\cdot,\delta,\tau)$ be an associative algebra equipped with a Leibniz derivation $\delta(ab) = (\delta a)b + a(\delta b)$ and a cyclic linear trace $\tau(ab) = \tau(ba)$ valued in a characteristic-$0$ ring (\texttt{LaxAlg R} in our Lean~4 kernel).
+
+\begin{theorem}[Lax Power Derivation \& Trace Conservation]\label{thm:lax}
+Suppose $\mathcal{X}, \mathcal{A}\in R$ satisfy the holomorphic Nahm equation $\delta\mathcal{X} + [\mathcal{A},\mathcal{X}] = 0$ (equivalently $\delta\mathcal{X} = [\mathcal{X},\mathcal{A}]$). Then for every integer $k \ge 0$:
+\begin{equation}\label{eq:laxpow}
+\delta(\mathcal{X}^k) = [\mathcal{X}^k, \mathcal{A}] \quad\text{and}\quad \tau\bigl(\delta(\mathcal{X}^k)\bigr) = 0.
+\end{equation}
+By the Faddeev--LeVerrier Newton--Girard recursion $k c_{n-k} + \sum_{r=1}^k \tau(\mathcal{X}^r) c_{n-k+r} = 0$, every coefficient $c_j$ of $\det(tI-\mathcal{X})$ is conserved identically along the flow.
+\end{theorem}
+
+\begin{proof}
+The base case $k=0$ holds since $\delta(1)=0=[1,\mathcal{A}]$. Assuming $\delta(\mathcal{X}^k)=[\mathcal{X}^k,\mathcal{A}]$, the Leibniz rule and the commutator product identity $[uv,a]=[u,a]v + u[v,a]$ yield
+\[
+\delta(\mathcal{X}^{k+1}) = [\mathcal{X}^k,\mathcal{A}]\mathcal{X} + \mathcal{X}^k[\mathcal{X},\mathcal{A}] = [\mathcal{X}^{k+1},\mathcal{A}].
+\]
+Cyclicity gives $\tau([u,v])=\tau(uv)-\tau(vu)=0$, proving $\tau(\delta(\mathcal{X}^k))=0$. For Nahm pole boundary conditions $\mathcal{X}(y)=R_0/y + O(1)$ as $y\to 0^+$, substituting $T_a(y)=L_a/y$ yields the $\mathfrak{su}(2)$ residue brackets $[L_1,L_2]=L_3$ and quantized quadratic Casimir $C_2 = -\frac{n^2-1}{4}I_n$, certified over $\mathbb{Q}$ in the integral Chevalley--Serre weight basis for $n=2\dots 7$ (Certificate~\texttt{C03}) and via explicit rational Toda--Cayley flows in $\mathrm{SO}_{\mathbb{Q}}(3)$ (Certificate~\texttt{C11}).
+\end{proof}
+
+\section{$\mathrm{SO}(N)$ vs.\ $\mathrm{O}(N)$ Weingarten Coset Moments}
+
+In Collins--\smash{\'S}niady~\cite{collins2006} Weingarten calculus over $\mathrm{O}(N)$, monomial expectations $\int_{\mathrm{O}(N)} \prod_{r=1}^{2k} u_{i_r j_r}\,d\mu$ vanish whenever any row or column index appears with odd multiplicity. However, MathOverflow \texttt{mo-364052}~\cite{mo364052} highlights that $\int_{\mathrm{SO}(2)} u_{11}u_{22}\,du = \tfrac{1}{2} \ne 0 = \int_{\mathrm{O}(2)} u_{11}u_{22}\,du$.
+
+\begin{theorem}[$\mathrm{SO}(N)$ Determinant-Coset Splitting]\label{thm:weingarten}
+Let $\mu$ be normalized Haar measure on $\mathrm{O}(N)$ and $\mathrm{SO}(N) = \{U\in\mathrm{O}(N):\det U = +1\}$. Because $\det(U)\in\{\pm 1\}$ cleanly separates $\mathrm{SO}(N)$ and its coset $\mathrm{O}^-(N)$ of equal Haar volume $\tfrac{1}{2}$, every continuous observable $f:\mathrm{O}(N)\to\mathbb{R}$ satisfies
+\begin{multline}\label{eq:soweingarten}
+\int_{\mathrm{SO}(N)} f(U)\,d\mu_{\mathrm{SO}}
+= \int_{\mathrm{O}(N)} f(U)\,d\mu \\
++ \int_{\mathrm{O}(N)} \det(U)\,f(U)\,d\mu.
+\end{multline}
+\end{theorem}
+
+\begin{proof}
+Expanding $\det(U) = \sum_{\sigma\in S_N}\operatorname{sgn}(\sigma)\prod_{a=1}^N u_{\sigma(a),a}$ reduces any $\mathrm{SO}(N)$ polynomial integral to two standard $\mathrm{O}(N)$ Weingarten sums: the untwisted parity-$0$ sum plus the Levi--Civita contraction $\det(U)\,f(U)$, which shifts degree parity by $N$. Over the signed-permutation hyperoctahedral group $B_N$ ($\mathrm{O}_{\mathbb{Z}}(N)$, order $2^N N!$) versus its oriented subgroup $B_N^+$ ($\mathrm{SO}_{\mathbb{Z}}(N)$, order $2^{N-1}N!$), Certificate~\texttt{C05} verifies the exact rational separation
+\[
+\mathbb{E}_{B_N}\Bigl[\prod_{a=0}^{N-1} u_{aa}\Bigr] = 0 \quad\text{vs.}\quad \mathbb{E}_{B_N^+}\Bigl[\prod_{a=0}^{N-1} u_{aa}\Bigr] = \frac{1}{N!}
+\]
+for $N=2,3,4$ ($\tfrac{1}{2}, \tfrac{1}{6}, \tfrac{1}{24}$). Furthermore, a rational $6$-design over $\mathbb{Q}$ recovers the exact continuous 4th-moment Weingarten values $\mathbb{E}_{\mathrm{SO}(2)}[u_{00}^2 u_{11}^2] = \tfrac{3}{8}$ and $\mathbb{E}_{\mathrm{SO}(2)}[u_{00}u_{11}u_{01}u_{10}] = -\tfrac{1}{8}$ matching $\mathrm{Wg}_2(1^2)=\tfrac{3}{8}$, $\mathrm{Wg}_2(2)=-\tfrac{1}{8}$ (Certificates~\texttt{C06--C07}).
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_weingarten_so_vs_o.png}
+\caption{\textbf{$\mathrm{SO}(N)$ vs.\ $\mathrm{O}(N)$ Weingarten moments and Yang--Mills Casimir ratios.} (A) Determinant-sensitive moments $\prod_{a=0}^{N-1}u_{aa}$ vanish identically on $\mathrm{O}(N)$ by row-negation parity, while achieving exact values $1/N!$ on $\mathrm{SO}(N)$ matching $\mathbb{E}_{\mathrm{O}(N)}[\det(U)\,f]$ (Certificate~\texttt{C05}). (B) Exact $\mathrm{SU}(N)$ Yang--Mills Casimir ratio $C_2(\mathrm{adj})/C_2(\mathrm{fund})=2N^2/(N^2-1)$ converging to the 't Hooft planar limit $2$ (Certificate~\texttt{C09}).}
+\label{fig:weingarten}
+\end{figure*}
+
+\section{$\mathrm{SU}(N)\downarrow \mathrm{SU}(N-1)$ Gelfand--Tsetlin Branching Rules}
+
+Finally, we formalize the exact branching rule of $\mathfrak{su}(N)$ restricted to $\mathfrak{su}(N-1)$ (\texttt{mo-162629}~\cite{mo162629}), governing color-singlet and dimensional-reduction sectors in $\mathrm{SU}(N)$ lattice gauge theories.
+
+\begin{theorem}[Constructive $\mathrm{SU}(N)\downarrow\mathrm{SU}(N-1)$ Branching Law]\label{thm:branching}
+Let $V_\omega$ be the irreducible $\mathrm{SU}(N)$-representation with highest weight $\omega = \sum_{j=1}^{N-1} n_j\omega_j$ ($n_j\in\mathbb{N}$). Under restriction to $\mathrm{SU}(N-1)$, $V_\omega$ decomposes with multiplicity $1$ per lattice point into exactly $\prod_{j=1}^{N-1}(n_j+1)$ irreducible representations indexed by $(k_1,\dots,k_{N-1})$ ($0\le k_j\le n_j$) with $\mathrm{SU}(N-1)$ Dynkin labels
+\begin{equation}\label{eq:branch}
+m_r(k) = k_r + (n_{r+1} - k_{r+1}), \qquad r = 1,\dots,N-2.
+\end{equation}
+For $N=3$, our Lean~4 theorem \texttt{su3\_to\_su2\_branching\_dimension\_law} algebraically proves exact Weyl dimension conservation for all $(n_1,n_2)\in\mathbb{N}^2$:
+\begin{align*}
+2\sum_{k_1=0}^{n_1}\sum_{k_2=0}^{n_2}\bigl(k_1 + n_2 - k_2 + 1\bigr)
+= (n_1+1)(n_2+1)(n_1+n_2+2).
+\end{align*}
+\end{theorem}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_sun_branching_lattice.png}
+\caption{\textbf{Constructive Gelfand--Tsetlin branching $\mathrm{SU}(N)\downarrow\mathrm{SU}(N-1)$.} (A) Exact Weyl dimension conservation across canonical fundamental, adjoint, and higher irreps of $\mathrm{SU}(3)$, $\mathrm{SU}(4)$, and $\mathrm{SU}(5)$ (Certificates~\texttt{C08, C10}). (B) Two-parameter Gelfand--Tsetlin lattice box $[0,n_1]\times[0,n_2]$ for the $\mathrm{SU}(3)$ $15$-plet $V_{(2,1)}$, showing $\mathrm{SU}(2)$ multiplicities $m=k_1+(n_2-k_2)$ and dimensions $1+2+2+3+3+4=15$.}
+\label{fig:branching}
+\end{figure*}
+
+Certificate~\texttt{C08} and Certificate~\texttt{C10} verify~\eqref{eq:branch} across $\mathrm{SU}(3)\downarrow\mathrm{SU}(2)$, $\mathrm{SU}(4)\downarrow\mathrm{SU}(3)$, $\mathrm{SU}(5)\downarrow\mathrm{SU}(4)$, and the two-step reduction $\mathrm{SU}(4)\downarrow\mathrm{SU}(3)\downarrow\mathrm{SU}(2)$, including $\mathrm{SU}(4)$ adjoint $15\to 8+3+3+1$ and $\mathrm{SU}(5)$ adjoint $24\to 15+4+4+1$.
+
+\begin{table}[t]
+\centering
+\caption{Exact Weingarten and $\mathrm{SU}(N)\downarrow\mathrm{SU}(N-1)$ summary across Certificates~\texttt{C05--C10}.}
+\label{tab:bridge}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Observable / Irrep & $\mathrm{O}(N)$ / Dim & $\mathrm{SO}(N)$ / Branch Pieces & Exact Gap / Sum \\
+\midrule
+$N=2$: $u_{00}u_{11}$ & $0$ & $1/2$ & $+1/2$ \\
+$N=3$: $u_{00}u_{11}u_{22}$ & $0$ & $1/6$ & $+1/6$ \\
+$N=4$: $u_{00}u_{11}u_{22}u_{33}$ & $0$ & $1/24$ & $+1/24$ \\
+$\mathrm{SU}(3)\,[1,1]$ (adj) & $8$ & $4$ pcs & $1+2+2+3=8$ \\
+$\mathrm{SU}(4)\,[1,0,1]$ (adj) & $15$ & $4$ pcs & $8+3+3+1=15$ \\
+$\mathrm{SU}(5)\,[1,0,0,1]$ (adj) & $24$ & $4$ pcs & $15+4+4+1=24$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Gauge-Theory Bridge and Reproducibility}
+Together, Theorems~\ref{thm:lax}--\ref{thm:branching} supply exact algebraic building blocks for constructive Yang--Mills research in \texttt{THE-ERIKSSON-PROGRAMME}: spectral flow invariants of renormalization-group potentials (\texttt{ym-d4-isospectral-vext-rg}), exact character weights and Casimir ratios (\texttt{C09, C12}) for lattice Migdal--Makeenko plaquettes (\texttt{lean-2d-yang-mills}), and non-trivial determinant coset moments (\texttt{C14}).
+
+This synthesis is independently certified by three orthogonal verification layers:
+\begin{enumerate}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+\item \textbf{Pure Lean~4.36.0 Kernel (\texttt{lean/NahmLaxWeingartenBranching.lean}):} 20 constructive theorems, zero Mathlib, compiled with \texttt{lean -DwarningAsError=true} (\texttt{0 sorry}, \texttt{0 grind}, \texttt{0 Classical.choice}).
+\item \textbf{AST-Audited Exact-$\mathbb{Q}$ Verifier (\texttt{verify\_nahm\_lax\_weingarten.py}):} Pure stdlib exact $\mathbb{Q}[y]$ and hyperoctahedral group calculus, self-audited in Certificate~\texttt{C16} (0 float literals, 0 \texttt{/}, 0 \texttt{**}), emitting 16 canonical JSON certificates \texttt{C01--C16} and SHA-256 \texttt{certificates/MANIFEST.json}.
+\item \textbf{Adversarial Test Suite (\texttt{tests/test\_adversarial.py}):} 58 \texttt{pytest} checks verifying certificate integrity, AST zero-float purity, Lean axiom hygiene, and strict rejection of perturbed equations and dimensions.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{gaiotto2009} D.~Gaiotto and E.~Witten, ``Supersymmetric boundary conditions in $\mathcal{N}=4$ super Yang--Mills theory,'' \emph{J.\ Stat.\ Phys.}, vol.~135, pp.~789--855, 2009.
+\bibitem{mo339195} ``Nahm's equations with poles and conservation of characteristic polynomial,'' MathOverflow Question 339195, 2019.
+\bibitem{collins2006} B.~Collins and P.~\'Sniady, ``Integration with respect to the Haar measure on unitary, orthogonal and symplectic group,'' \emph{Comm.\ Math.\ Phys.}, vol.~264, pp.~773--795, 2006.
+\bibitem{mo364052} ``Average of product of matrix elements in the special orthogonal group,'' MathOverflow Question 364052, 2020.
+\bibitem{mo162629} ``Decomposition of a representation of $SU(N)$ into representations of $SU(N-1)$,'' MathOverflow Question 162629, 2014.
+\end{thebibliography}
+
+\end{document}

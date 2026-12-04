@@ -1,0 +1,52 @@
+{
+  "certificate_id": "C09",
+  "groups": [
+    {
+      "C2_adj": "2",
+      "C2_fund": "3/4",
+      "N": 2,
+      "casimir_ratio": "8/3",
+      "dim_adj": 3,
+      "dim_fund": 2,
+      "exact": true
+    },
+    {
+      "C2_adj": "3",
+      "C2_fund": "4/3",
+      "N": 3,
+      "casimir_ratio": "9/4",
+      "dim_adj": 8,
+      "dim_fund": 3,
+      "exact": true
+    },
+    {
+      "C2_adj": "4",
+      "C2_fund": "15/8",
+      "N": 4,
+      "casimir_ratio": "32/15",
+      "dim_adj": 15,
+      "dim_fund": 4,
+      "exact": true
+    },
+    {
+      "C2_adj": "5",
+      "C2_fund": "12/5",
+      "N": 5,
+      "casimir_ratio": "25/12",
+      "dim_adj": 24,
+      "dim_fund": 5,
+      "exact": true
+    },
+    {
+      "C2_adj": "6",
+      "C2_fund": "35/12",
+      "N": 6,
+      "casimir_ratio": "72/35",
+      "dim_adj": 35,
+      "dim_fund": 6,
+      "exact": true
+    }
+  ],
+  "title": "SU(N) Yang-Mills Casimir Ratios C_2(A)/C_2(F) = 2N^2/(N^2-1) for N=2..6",
+  "verified": true
+}

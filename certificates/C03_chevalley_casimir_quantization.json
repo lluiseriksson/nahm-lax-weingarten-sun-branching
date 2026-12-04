@@ -1,0 +1,55 @@
+{
+  "certificate_id": "C03",
+  "dimensions": [
+    {
+      "casimir_integer_4C2": "3",
+      "chevalley_brackets_exact": true,
+      "dim_n": 2,
+      "exact_scalar_identity": true,
+      "nahm_C2_eigenvalue": "-3/4",
+      "spin_j": "1/2"
+    },
+    {
+      "casimir_integer_4C2": "8",
+      "chevalley_brackets_exact": true,
+      "dim_n": 3,
+      "exact_scalar_identity": true,
+      "nahm_C2_eigenvalue": "-2",
+      "spin_j": "1"
+    },
+    {
+      "casimir_integer_4C2": "15",
+      "chevalley_brackets_exact": true,
+      "dim_n": 4,
+      "exact_scalar_identity": true,
+      "nahm_C2_eigenvalue": "-15/4",
+      "spin_j": "3/2"
+    },
+    {
+      "casimir_integer_4C2": "24",
+      "chevalley_brackets_exact": true,
+      "dim_n": 5,
+      "exact_scalar_identity": true,
+      "nahm_C2_eigenvalue": "-6",
+      "spin_j": "2"
+    },
+    {
+      "casimir_integer_4C2": "35",
+      "chevalley_brackets_exact": true,
+      "dim_n": 6,
+      "exact_scalar_identity": true,
+      "nahm_C2_eigenvalue": "-35/4",
+      "spin_j": "5/2"
+    },
+    {
+      "casimir_integer_4C2": "48",
+      "chevalley_brackets_exact": true,
+      "dim_n": 7,
+      "exact_scalar_identity": true,
+      "nahm_C2_eigenvalue": "-12",
+      "spin_j": "3"
+    }
+  ],
+  "title": "Exact Rational Chevalley-Serre sl_2 / su(2) Casimir Quantization C_2 = -(n^2-1)/4 for n=2..7",
+  "verified": true
+}

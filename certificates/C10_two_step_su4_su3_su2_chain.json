@@ -1,0 +1,72 @@
+{
+  "certificate_id": "C10",
+  "chains": [
+    {
+      "chain_exact": true,
+      "dim_su4": 4,
+      "su2_pieces": 3,
+      "su3_pieces": 2,
+      "su4_weights": [
+        1,
+        0,
+        0
+      ],
+      "sum_su2_dims": 4,
+      "sum_su3_dims": 4
+    },
+    {
+      "chain_exact": true,
+      "dim_su4": 6,
+      "su2_pieces": 4,
+      "su3_pieces": 2,
+      "su4_weights": [
+        0,
+        1,
+        0
+      ],
+      "sum_su2_dims": 6,
+      "sum_su3_dims": 6
+    },
+    {
+      "chain_exact": true,
+      "dim_su4": 15,
+      "su2_pieces": 9,
+      "su3_pieces": 4,
+      "su4_weights": [
+        1,
+        0,
+        1
+      ],
+      "sum_su2_dims": 15,
+      "sum_su3_dims": 15
+    },
+    {
+      "chain_exact": true,
+      "dim_su4": 10,
+      "su2_pieces": 6,
+      "su3_pieces": 3,
+      "su4_weights": [
+        2,
+        0,
+        0
+      ],
+      "sum_su2_dims": 10,
+      "sum_su3_dims": 10
+    },
+    {
+      "chain_exact": true,
+      "dim_su4": 64,
+      "su2_pieces": 30,
+      "su3_pieces": 8,
+      "su4_weights": [
+        1,
+        1,
+        1
+      ],
+      "sum_su2_dims": 64,
+      "sum_su3_dims": 64
+    }
+  ],
+  "title": "Two-Step Gelfand-Tsetlin Branching Chain SU(4) -> SU(3) -> SU(2)",
+  "verified": true
+}

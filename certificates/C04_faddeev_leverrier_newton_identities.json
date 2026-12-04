@@ -1,0 +1,25 @@
+{
+  "cayley_hamilton_matrix_zero": true,
+  "certificate_id": "C04",
+  "charpoly_4x4": [
+    "-525/4",
+    "785/12",
+    "7/3",
+    "-7",
+    "1"
+  ],
+  "newton_girard_identities_k1_to_k4": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "title": "Faddeev-LeVerrier & Newton-Girard Trace-to-CharPoly Exact Reconstruction + Cayley-Hamilton",
+  "traces_p1_to_p4": [
+    "7",
+    "133/3",
+    "391/4",
+    "5831/9"
+  ],
+  "verified": true
+}
